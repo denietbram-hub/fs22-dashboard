@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<fields>
+    <field id="1" plannedFruit="Mais"/>
+    <field id="17" plannedFruit="Koolzaad"/>
+    <field id="2 test" plannedFruit="Tarwe"/>
+    <field id="3 test" plannedFruit="Gerst"/>
+    <field id="4 test" plannedFruit="Haver"/>
+    <field id="5 test" plannedFruit="sorghum"/>
+    <field id="6 test" plannedFruit="zonnebloem"/>
+</fields>
