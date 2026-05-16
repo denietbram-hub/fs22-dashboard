@@ -106,7 +106,7 @@ function App() {
 
         const response =
           await fetch(
-            "http://localhost:5000/api/save"
+            "https://fs22-dashboard.onrender.com/api/save"
           );
 
         const save =
@@ -204,7 +204,7 @@ function App() {
           };
 
           await fetch(
-            "http://localhost:5000/api/save",
+            "https://fs22-dashboard.onrender.com/api/save",
             {
 
               method: "POST",
