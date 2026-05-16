@@ -1,88 +1,47 @@
 const express = require("express");
 const cors = require("cors");
-
-const fs = require("fs");
+const fs = require("fs-extra");
 const path = require("path");
 
 const app = express();
 
+const PORT = process.env.PORT || 5000;
+
 app.use(cors());
 app.use(express.json());
 
-// =========================
-// SAVE LOCATION
-// =========================
-const SAVE_FOLDER = path.join(
-  __dirname,
-  "saves"
-);
-
-const SAVE_PATH = path.join(
-  SAVE_FOLDER,
-  "save.json"
-);
+const SAVE_PATH =
+  path.join(__dirname, "save.json");
 
 // =========================
-// CREATE SAVE FOLDER
+// GET SAVE
 // =========================
-if (!fs.existsSync(SAVE_FOLDER)) {
-  fs.mkdirSync(SAVE_FOLDER);
-}
-
-// =========================
-// DEFAULT SAVE
-// =========================
-function createDefaultSave() {
-
-  return {
-
-    monthIndex: 0,
-
-    year: 1994,
-
-    money: 10000,
-
-    log: [],
-
-    counters: {},
-
-    fields: [],
-
-    lastSaved: null
-  };
-}
-
-// =========================
-// LOAD SAVE
-// =========================
-app.get("/api/save", (req, res) => {
+app.get("/api/save", async (req, res) => {
 
   try {
 
-    // Create save automatically
-    if (!fs.existsSync(SAVE_PATH)) {
+    const exists =
+      await fs.pathExists(SAVE_PATH);
 
-      const defaultSave =
-        createDefaultSave();
+    if (!exists) {
 
-      fs.writeFileSync(
-        SAVE_PATH,
-        JSON.stringify(
-          defaultSave,
-          null,
-          2
-        )
-      );
+      return res.json({
 
-      return res.json(defaultSave);
+        monthIndex: 0,
+        year: 1994,
+        money: 10000,
+        log: [],
+        taskStates: {},
+        counters: {},
+        fields: [],
+        lastSaved: null
+      });
     }
 
-    const data = fs.readFileSync(
-      SAVE_PATH,
-      "utf8"
-    );
+    const data =
+      await fs.readJson(SAVE_PATH);
 
-    res.json(JSON.parse(data));
+    res.json(data);
 
   } catch (error) {
 
@@ -91,24 +50,20 @@ app.get("/api/save", (req, res) => {
     res.status(500).json({
       error: "Save laden mislukt"
     });
-
   }
 });
 
 // =========================
-// SAVE GAME
+// POST SAVE
 // =========================
-app.post("/api/save", (req, res) => {
+app.post("/api/save", async (req, res) => {
 
   try {
 
-    fs.writeFileSync(
+    await fs.writeJson(
       SAVE_PATH,
-      JSON.stringify(
-        req.body,
-        null,
-        2
-      )
+      req.body,
+      { spaces: 2 }
     );
 
     res.json({
@@ -122,17 +77,15 @@ app.post("/api/save", (req, res) => {
     res.status(500).json({
       error: "Save opslaan mislukt"
     });
-
   }
 });
 
 // =========================
 // START SERVER
 // =========================
-app.listen(5000, () => {
+app.listen(PORT, () => {
 
   console.log(
-    "Backend draait op http://localhost:5000"
+    `Server draait op ${PORT}`
   );
-
 });
